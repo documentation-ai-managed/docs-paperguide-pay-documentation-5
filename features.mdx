@@ -1,0 +1,153 @@
+---
+title: Core Features of Paperguide-pay
+description: Explore the essential tools for documentation management and collaboration.
+---
+
+## Overview
+
+Paperguide-pay provides powerful tools to manage your documentation efficiently. You organize content into folders, track changes with version control, search quickly, and collaborate seamlessly with your team. These features help you maintain structured, up-to-date docs for your projects.
+
+<Columns cols={3}>
+  <Card title="Folders" icon="folder" href="#document-organization-and-folders">
+    Organize docs hierarchically for easy navigation.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#version-control-basics">
+    Track changes and revert when needed.
+  </Card>
+  <Card title="Search" icon="search" href="#search-and-filtering-options">
+    Find content instantly with advanced filters.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#team-collaboration-features">
+    Work together with permissions and real-time edits.
+  </Card>
+</Columns>
+
+## Document Organization and Folders
+
+Create a folder structure to keep your documentation tidy. Start with top-level folders like "API Reference" or "User Guides", then nest subfolders for specifics.
+
+<Steps>
+  <Step title="Create a Folder" icon="plus">
+    Use the API to set up a new folder.
+
+````javascript
+const response = await fetch('https://api.example.com/v1/folders', {
+  method: 'POST',
+  headers: { 'Authorization': `Bearer ${YOUR_API_KEY}` },
+  body: JSON.stringify({
+    name: 'API Reference',
+    parentId: null
+  })
+});
+````
+
+  </Step>
+  <Step title="Move Documents" icon="move">
+    Drag and drop in the dashboard or update via API.
+
+````javascript
+await fetch(`https://api.example.com/v1/documents/${docId}`, {
+  method: 'PATCH',
+  body: JSON.stringify({ folderId: 'new-folder-id' })
+});
+````
+
+  </Step>
+  <Step title="View Hierarchy" icon="eye">
+    Access your tree view at `https://dashboard.example.com/folders`.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Limit nesting to three levels to avoid deep hierarchies.
+</Callout>
+
+## Version Control Basics
+
+Paperguide-pay tracks every change automatically. You view diffs, restore versions, or branch for experiments.
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  const versions = await fetch('https://api.example.com/v1/documents/doc123/versions', {
+    headers: { 'Authorization': `Bearer ${YOUR_API_KEY}` }
+  }).then(res => res.json());
+  ```
+  ```python
+  import requests
+  headers = {'Authorization': f'Bearer {YOUR_API_KEY}'}
+  versions = requests.get('https://api.example.com/v1/documents/doc123/versions', headers=headers).json()
+  ```
+</CodeGroup>
+
+Restore a version easily:
+
+<ParamField path="versionId" param-type="string" required="true">
+  The ID of the version to restore.
+</ParamField>
+
+```javascript
+await fetch('https://api.example.com/v1/documents/doc123/restore', {
+  method: 'POST',
+  body: JSON.stringify({ versionId: 'v1.2' })
+});
+```
+
+## Search and Filtering Options
+
+Search across all docs with full-text queries. Filter by folder, author, or tags.
+
+<Tabs>
+  <Tab title="Basic Search" icon="search">
+    Query docs directly.
+
+    ```
+    GET https://api.example.com/v1/search?q=authentication
+    ```
+
+    Results include title, snippet, and path.
+  </Tab>
+  <Tab title="Advanced Filters" icon="filter">
+    Combine criteria.
+
+    ```
+    GET https://api.example.com/v1/search?q=payment&folderId=fld123&author=user@example.com
+    ```
+
+    - `q`: Search term
+    - `folderId`: Limit to folder
+    - `tags`: `["api", "guide"]`
+  </Tab>
+</Tabs>
+
+| Filter | Description | Example |
+|--------|-------------|---------|
+| `q` | Full-text search | `q=api` |
+| `folderId` | Scope to folder | `folderId=fld456` |
+| `dateFrom` | After date | `dateFrom=2024-01-01` |
+
+## Team Collaboration Features
+
+Invite team members and set permissions. You assign roles like Editor or Viewer.
+
+<ExpandableGroup>
+  <Expandable title="Set Permissions" default-open="true">
+    Use roles for granular control.
+
+````javascript
+await fetch('https://api.example.com/v1/teams/team123/members/user@example.com', {
+  method: 'PATCH',
+  body: JSON.stringify({ role: 'editor' })
+});
+````
+  </Expandable>
+  <Expandable title="Real-time Edits">
+    Multiple users edit simultaneously with live cursors and conflict resolution.
+  </Expandable>
+  <Expandable title="Review Workflow">
+    Request reviews and approve changes before publishing.
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="info">
+  Start collaborating by inviting your first team member at `https://dashboard.example.com/teams`.
+</Callout>

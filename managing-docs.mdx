@@ -1,0 +1,145 @@
+---
+title: Managing Your Documentation
+description: Learn how to create, edit, and maintain your project docs effectively.
+---
+
+## Overview
+
+Paperguide-pay provides a powerful documentation system to organize your project knowledge. You create pages, link content seamlessly, publish updates, and export for various formats. This guide covers essential workflows to keep your docs current and user-friendly.
+
+<Columns cols={3}>
+  <Card title="Create Pages" icon="file-plus" href="#creating-pages">
+    Build new documentation quickly.
+  </Card>
+  <Card title="Structure Content" icon="link" href="#structuring-content">
+    Organize with links and hierarchy.
+  </Card>
+  <Card title="Publish & Share" icon="share-2" href="#publishing">
+    Make docs live and accessible.
+  </Card>
+  <Card title="Export Docs" icon="download" href="#exporting">
+    Generate static or PDF exports.
+  </Card>
+</Columns>
+
+## Creating and Editing Pages
+
+Start by creating pages directly in the Paperguide-pay editor. You access the dashboard at `https://dashboard.example.com/docs`.
+
+<Steps>
+  <Step title="Create New Page" icon="plus">
+    Navigate to the docs section and click **New Page**.
+
+    Choose a title like "Payment Integration Guide".
+  </Step>
+  <Step title="Edit Content" icon="edit-3">
+    Use the MDX editor to add headings, components, and code.
+
+````mdx
+## Payment API
+
+<Callout kind="info">Authenticate with `{YOUR_API_KEY}`.</Callout>
+````
+
+  </Step>
+  <Step title="Save and Preview" icon="eye">
+    Hit **Save** to auto-publish a preview. Review changes live.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Enable version history to track edits and revert changes easily.
+</Callout>
+
+## Linking and Structuring Content
+
+Build a navigable structure with internal and external links. Use markdown syntax for anchors and relative paths.
+
+<Tabs>
+  <Tab title="Internal Links" icon="link">
+    Link to pages or sections:
+
+````markdown
+[Quickstart](/quickstart)
+[See Overview](#overview)
+````
+  </Tab>
+  <Tab title="External Links" icon="external-link">
+    Point to resources:
+
+````markdown
+[API Reference](https://api.example.com/docs)
+[Paperguide-pay Dashboard](https://dashboard.example.com)
+````
+  </Tab>
+</Tabs>
+
+<CodeGroup tabs="MDX,Markdown">
+````mdx
+<Columns cols={2}>
+  <Card title="Features" href="#features" />
+</Columns>
+````
+```markdown
+## Features
+
+- Fast setup
+- Secure payments
+```
+</CodeGroup>
+
+## Publishing and Sharing Docs
+
+Once edited, publish changes instantly. Your docs live at `https://docs.example.com`.
+
+<Steps>
+  <Step title="Publish" icon="upload">
+    Click **Publish** in the editor. Changes go live immediately.
+  </Step>
+  <Step title="Share" icon="share">
+    Copy the shareable URL or embed code.
+
+    ```html
+    <iframe src="https://docs.example.com/embed/payment-guide" />
+    ```
+  </Step>
+</Steps>
+
+<Callout kind="success">
+  Use custom domains for branded sharing, like `docs.paperguide-pay.com`.
+</Callout>
+
+## Exporting Documentation
+
+Export your docs for offline use or integration.
+
+<Tabs>
+  <Tab title="Static HTML" icon="globe">
+    Generate a full site:
+
+    ```bash
+    npx paperguide-pay export --format=html --output=./docs-site
+    ```
+
+    Host on any static provider.
+  </Tab>
+  <Tab title="PDF" icon="file-text">
+    Create printable versions:
+
+    ```bash
+    npx paperguide-pay export --format=pdf --pages=all
+    ```
+  </Tab>
+</Tabs>
+
+<Expandable title="Advanced Export Options" default-open="false">
+  Customize with CLI flags:
+
+  | Flag          | Description                  | Example              |
+  |---------------|------------------------------|----------------------|
+  | `--theme`     | Apply custom styles          | `--theme=dark`       |
+  | `--exclude`   | Skip private pages           | `--exclude=drafts`   |
+  | `--version`   | Export specific version      | `--version=v1.0`     |
+</Expandable>
+
+Master these steps to maintain professional Paperguide-pay documentation that scales with your project.

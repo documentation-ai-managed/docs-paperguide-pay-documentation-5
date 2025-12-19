@@ -1,0 +1,116 @@
+---
+title: Changelog
+description: Track the latest updates and improvements to Paperguide-pay.
+---
+
+## Recent Releases
+
+<Callout kind="info">
+  Check this changelog to stay updated on new features, bug fixes, and improvements. Subscribe to our RSS feed for notifications on major releases.
+</Callout>
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added support for Apple Pay and Google Pay in checkout flows
+- Introduced webhook endpoints for real-time payment notifications
+
+## Improvements
+
+- Enhanced dashboard performance with lazy loading for transaction lists
+- Updated API rate limits to `1000` requests per minute for production plans
+
+## Bug Fixes
+
+- Fixed intermittent failures in invoice PDF generation
+- Resolved token expiration issues during subscription renewals
+
+```javascript
+// Example webhook payload for new payment
+const webhookData = {
+  event: "payment.succeeded",
+  data: {
+    id: "pay_123456789",
+    amount: 2999,
+    currency: "usd"
+  }
+};
+```
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Launched customer portal for self-service subscription management
+- Added bulk invoice creation via CSV upload in the dashboard
+
+## Bug Fixes
+
+- Corrected refund processing delays on international transactions
+- Patched security vulnerability in OAuth token refresh (CWE-841)
+
+## Improvements
+
+- Optimized database queries reducing average response time by `40%`
+
+<CodeGroup tabs="JavaScript,Python">
+```javascript
+// Renew subscription token
+const token = await paperguide.api.subscriptions.renew("sub_abc123");
+```
+```python
+# Renew subscription token
+token = paperguide.subscriptions.renew("sub_abc123")
+```
+</CodeGroup>
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["breaking", "feature"]}>
+
+## Initial Release
+
+- Core payment processing with Stripe and PayPal integrations
+- REST API for creating invoices and managing payouts
+- Secure dashboard at `https://dashboard.example.com`
+
+## Breaking Changes
+
+- Migrated from v0.x auth to JWT bearer tokens
+
+**Upgrade Steps:**
+
+1. Update your API client to use `Authorization: Bearer YOUR_TOKEN`
+2. Regenerate keys from `https://dashboard.example.com/settings/api`
+
+</Update>
+
+## Version Summary
+
+| Version | Date       | Key Changes                  | Tags                  |
+|---------|------------|------------------------------|-----------------------|
+| v1.2.0  | 2024-10-15 | Apple Pay, webhooks          | feature, improvement |
+| v1.1.0  | 2024-09-20 | Customer portal, bulk CSV    | feature, bugfix     |
+| v1.0.0  | 2024-08-10 | Initial release, API v1      | breaking, feature   |
+
+## Upcoming Changes
+
+<Columns cols={2}>
+  <Card title="v1.3.0 Preview" icon="zap" href="/changelog#upcoming">
+    Multi-currency support and ACH payments coming soon.
+  </Card>
+  <Card title="Upgrade Guide" icon="settings" href="/quickstart">
+    Follow steps to migrate from v1.0 to latest.
+  </Card>
+</Columns>
+
+<Expandable title="Detailed Migration Notes" default-open="false">
+  For v1.2.0, update your webhook handlers to parse the new `event_version` field. Test in sandbox mode first.
+</Expandable>
+
+<Callout kind="tip">
+  Always test updates in staging before production. View full API reference at `https://api.example.com/docs`.
+</Callout>

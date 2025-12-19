@@ -1,0 +1,113 @@
+---
+title: Introduction to Paperguide-pay
+description: Discover Paperguide-pay, a SaaS platform for organizing and managing project documentation with ease.
+---
+
+## Overview
+
+Paperguide-pay empowers you to create, organize, and manage project documentation effortlessly. As a fully featured SaaS platform, it provides everything you need to build searchable knowledge bases, team wikis, and interactive guides that scale with your projects.
+
+You get real-time collaboration tools, version history, powerful full-text search, and seamless integrations with tools like GitHub, Slack, and Jira. Whether you document APIs, user guides, or internal processes, Paperguide-pay keeps your content structured and accessible.
+
+<Callout kind="info">
+  Start with our free tier for teams under 10 users—no credit card required.
+</Callout>
+
+## Key Benefits for Teams
+
+Paperguide-pay delivers value through collaboration, efficiency, and customization. Teams report 40% faster onboarding and reduced knowledge silos.
+
+<Columns cols={3}>
+  <Card title="Real-Time Collaboration" icon="users" href="/quickstart">
+    Edit documents simultaneously with teammates. See changes live and resolve conflicts automatically.
+  </Card>
+  <Card title="Powerful Search" icon="search" href="#search-features">
+    Find content instantly across your entire knowledge base with semantic search and filters.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#versioning">
+    Track changes, revert edits, and maintain audit trails for compliance.
+  </Card>
+</Columns>
+
+## Quick Navigation Guide
+
+Jump directly to the resources you need.
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart" horizontal>
+    Set up your first workspace in under 5 minutes.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication" horizontal>
+    Secure your account with API keys and OAuth.
+  </Card>
+  <Card title="Help Center" icon="help-circle" href="/help-center" horizontal>
+    FAQs, troubleshooting, and support options.
+  </Card>
+  <Card title="Changelog" icon="clock" href="/changelog" horizontal>
+    Track the latest features and updates.
+  </Card>
+</Columns>
+
+## Brand Guidelines
+
+Follow these guidelines to maintain consistency when representing Paperguide-pay in your documentation and branding.
+
+<Tabs>
+  <Tab title="Colors" icon="palette">
+    Use our primary brand color `{#3B82F6}` for headings and accents.
+
+    | Color       | Hex Code   | Usage                  |
+    |-------------|------------|------------------------|
+    | Primary    | `{#3B82F6}` | Buttons, links        |
+    | Secondary  | `{#1E40AF}` | Hover states          |
+    | Neutral    | `{#6B7280}` | Text, borders         |
+  </Tab>
+  <Tab title="Typography" icon="font">
+    Pair Inter (sans-serif) for body text with a font size of `16px` base.
+
+    - Headings: Bold, `{24px}` to `{48px}`
+    - Body: Regular, `16px`
+    - Avoid more than 3 font families per page.
+  </Tab>
+</Tabs>
+
+## Get Started in Minutes
+
+Follow these steps to launch your first Paperguide-pay workspace.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+
+    Create your account at [https://app.example.com/register](https://app.example.com/register).
+
+  </Step>
+  <Step title="Create Workspace" icon="plus">
+
+    Use the API or dashboard to set up your space.
+
+````bash
+curl -X POST https://api.example.com/v1/workspaces \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "My Project Docs",
+    "description": "Central hub for all documentation"
+  }'
+````
+
+  </Step>
+  <Step title="Invite Team" icon="users">
+
+    Add members via email or Slack integration.
+
+  </Step>
+  <Step title="Publish First Doc" icon="upload">
+
+    Upload Markdown files or start editing directly.
+
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Ready for more? Dive into the [Quickstart guide](/quickstart) to embed your first document.
+</Callout>

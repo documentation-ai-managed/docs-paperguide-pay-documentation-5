@@ -1,0 +1,167 @@
+---
+title: Help Center
+description: Find answers to common questions, troubleshooting tips, and support contacts.
+---
+
+Welcome to the Paperguide-pay Help Center. Find quick solutions to common issues, FAQs, and support options here.
+
+<Columns cols={3}>
+  <Card title="Documentation" icon="book-open" href="/introduction" horizontal>
+    Explore full Paperguide-pay guides.
+  </Card>
+  <Card title="Quick Start" icon="rocket" href="/quickstart" horizontal>
+    Set up payments in minutes.
+  </Card>
+  <Card title="Changelog" icon="clock" href="/changelog" horizontal>
+    Track latest updates and fixes.
+  </Card>
+  <Card title="FAQs" icon="help-circle" href="#frequently-asked-questions" horizontal>
+    Answers to common questions.
+  </Card>
+  <Card title="Troubleshooting" icon="alert-triangle" href="#troubleshooting" horizontal>
+    Fix common errors fast.
+  </Card>
+  <Card title="Contact Support" icon="message-circle" href="#contact-support" horizontal>
+    Get direct help from team.
+  </Card>
+</Columns>
+
+## Frequently Asked Questions
+
+<ExpandableGroup>
+  <Expandable title="How do I obtain an API key for Paperguide-pay?" default-open="false">
+
+    Sign up at `https://dashboard.example.com` and navigate to the API section. Generate a new key with required scopes for payments and webhooks. Store it securely as `YOUR_API_KEY`.
+
+  </Expandable>
+
+  <Expandable title="What payment methods does Paperguide-pay support?" default-open="false">
+
+    Paperguide-pay supports credit cards (Visa, Mastercard), digital wallets (Apple Pay, Google Pay), and bank transfers. Check the latest list in your dashboard under Payment Methods.
+
+  </Expandable>
+
+  <Expandable title="How do webhooks work with Paperguide-pay?" default-open="false">
+
+    Configure webhooks in your dashboard to receive real-time events like `payment.succeeded` or `payment.failed`. Point to `https://your-webhook-url.com/webhook` and validate signatures using the shared secret.
+
+  </Expandable>
+
+  <Expandable title="What do transaction statuses mean?" default-open="false">
+
+    Common statuses include `pending` (processing), `succeeded` (completed), `failed` (declined), and `refunded`. Query status via the API endpoint `https://api.example.com/v1/transactions/{id}`.
+
+  </Expandable>
+
+  <Expandable title="Can I test payments in sandbox mode?" default-open="false">
+
+    Yes, use the sandbox environment at `https://sandbox.api.example.com`. Create test cards like `4242424242424242` for successful charges. Switch to production when ready.
+
+  </Expandable>
+
+  <Expandable title="How do I handle refunds?" default-open="false">
+
+    Issue partial or full refunds via the API: POST to `https://api.example.com/v1/refunds` with transaction ID and amount. Refunds process within 5-10 business days.
+
+  </Expandable>
+</ExpandableGroup>
+
+## Troubleshooting
+
+<Tabs>
+  <Tab title="Common Issues" icon="alert-triangle">
+
+    **Connection Timeouts**
+
+    API requests fail after 30 seconds due to network issues.
+
+    - Increase your client timeout to 60 seconds.
+    - Verify internet stability and DNS resolution for `api.example.com`.
+    - Use connection pooling for high-volume apps.
+
+    **Invalid API Key Errors**
+
+    Authentication fails with 401 status.
+
+    - Confirm `YOUR_API_KEY` matches dashboard value.
+    - Check key scopes include required permissions.
+    - Regenerate if compromised.
+
+    **Payment Declines**
+
+    Transactions rejected by processors.
+
+    - Validate card details and CVV.
+    - Retry after 3DS authentication completes.
+    - Review decline codes in webhook payloads.
+
+  </Tab>
+  <Tab title="Error Messages" icon="x-circle">
+
+    **401 Unauthorized**
+
+    Missing or invalid Authorization header.
+
+    - Add `Authorization: Bearer YOUR_API_KEY` to requests.
+    - Ensure key not expired or revoked.
+
+    **429 Rate Limited**
+
+    Too many requests per minute.
+
+    - Implement exponential backoff retries.
+    - Upgrade plan for higher limits.
+    - Monitor usage in dashboard.
+
+    **500 Internal Server Error**
+
+    Temporary service issue.
+
+    - Retry after 1-2 minutes.
+    - Check status page for outages.
+    - Contact support if persistent.
+
+  </Tab>
+  <Tab title="Performance" icon="zap">
+
+    **Slow API Responses**
+
+    Latency over 500ms on endpoints.
+
+    - Cache frequent queries locally.
+    - Use batch processing for multiple transactions.
+    - Optimize payload sizes.
+
+    **Webhook Delays**
+
+    Events arrive late or missed.
+
+    - Verify endpoint responds 200 within 5s.
+    - Implement idempotency with `idempotency-key`.
+    - Poll API for missed events.
+
+    **High Memory Usage**
+
+    Client library consumes excess resources.
+
+    - Update to latest SDK version.
+    - Disable debug logging in production.
+    - Profile with tools like Chrome DevTools.
+
+  </Tab>
+</Tabs>
+
+## Contact Support
+
+<Columns cols={2}>
+  <Card title="Email Support" icon="mail" href="mailto:support@paperguide-pay.com">
+    Direct help for technical issues.
+  </Card>
+  <Card title="Community Forum" icon="users" href="https://community.paperguide-pay.com" target="_blank">
+    Ask questions and share solutions.
+  </Card>
+</Columns>
+
+<Callout kind="info">
+  Support available Mon-Fri, 9AM-6PM UTC. Response within 24 hours.
+</Callout>
